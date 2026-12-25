@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="أصدقاء المرافق" />
+  <meta name="theme-color" content="#1e5641" />
+  <title>أصدقاء المرافق | Caregiver Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e9;
+      --bg-elev: #fffdf9;
+      --ink: #1f2421;
+      --muted: #625b52;
+      --brand: #1e5641;
+      --brand-2: #2d7a5e;
+      --brand-soft: #e4efe9;
+      --gold: #b8893c;
+      --gold-soft: #f7eedb;
+      --terra: #b05a3b;
+      --terra-soft: #f8eae4;
+      --danger: #9f2d2d;
+      --danger-soft: #fbe9e9;
+      --border: #e5dccd;
+      --shadow: 0 12px 30px rgba(31, 36, 33, 0.07);
+      --radius: 22px;
+    }
+    [data-theme="dark"] {
+      --bg: #141917;
+      --bg-elev: #1d2421;
+      --ink: #f3eee5;
+      --muted: #aba396;
+      --brand: #4eb88e;
+      --brand-2: #3a9c75;
+      --brand-soft: #1f332b;
+      --gold: #ddb163;
+      --gold-soft: #302819;
+      --terra: #d98261;
+      --terra-soft: #36221c;
+      --danger: #f08080;
+      --danger-soft: #381e1e;
+      --border: #2c3531;
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 52px;
+      line-height: 1.65;
+      background-image: radial-gradient(color-mix(in srgb, var(--gold) 12%, transparent) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    html[lang="en"] body { font-family: "Plus Jakarta Sans", "Cairo", sans-serif; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--gold));
+      color: #fff; display: grid; place-items: center; font-size: 1.25rem;
+    }
+    .brand-title { font-weight: 800; font-size: 1.08rem; color: var(--brand); }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .hdr-actions { display: flex; gap: 8px; }
+    .icon-btn, .lang-btn {
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--ink);
+      border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .lang-btn { background: var(--brand); color: #fff; border-color: transparent; }
+
+    .jump-bar {
+      position: sticky; top: 67px; z-index: 25;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 9px 14px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .jump-bar::-webkit-scrollbar { display: none; }
+    .jump-chip {
+      text-decoration: none; white-space: nowrap; color: var(--ink); background: var(--bg-elev);
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 0.82rem; font-weight: 700;
+    }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 18px 16px; display: grid; gap: 18px; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1b4d3a 0%, #2b6b51 58%, #b8893c 140%);
+      color: #fffdf9; border-radius: 26px; padding: 24px 22px; box-shadow: var(--shadow); display: grid; gap: 10px;
+    }
+    .sadu-stripe {
+      position: absolute; top: 0; left: 0; right: 0; height: 7px;
+      background: repeating-linear-gradient(90deg, #ddb163 0 14px, #b05a3b 14px 22px, #fffdf9 22px 28px, #1e5641 28px 42px);
+    }
+    .hero h1 { margin: 4px 0 0; font-size: 1.55rem; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 0.94rem; }
+
+    .heritage-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .heritage-tile {
+      border: none; text-align: start; border-radius: 20px; padding: 18px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 126px;
+      box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s;
+    }
+    .heritage-tile:hover { transform: translateY(-2px); }
+    .ht-1 { background: linear-gradient(145deg, #b05a3b, #d08c60); }
+    .ht-2 { background: linear-gradient(145deg, #1e5641, #357a5e); }
+    .ht-3 { background: linear-gradient(145deg, #9a6f2e, #c89d54); }
+    .ht-emoji { font-size: 1.5rem; }
+    .ht-title { font-weight: 800; font-size: 1.06rem; }
+    .ht-sub { font-size: 0.82rem; opacity: 0.95; }
+
+    .notice {
+      background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+      border-radius: 16px; padding: 12px 15px; font-size: 0.87rem;
+    }
+    .card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 1.18rem; color: var(--brand); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px; text-align: center; }
+    .kpi .val { font-size: 1.5rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); }
+    .chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 86px; padding: 10px 8px 4px; background: var(--bg); border-radius: 14px; border: 1px solid var(--border); margin: 10px 0 12px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: end; height: 100%; gap: 4px; }
+    .bar { width: 100%; max-width: 28px; background: linear-gradient(180deg, var(--gold), var(--brand)); border-radius: 8px 8px 4px 4px; min-height: 6px; }
+    .bar-lbl { font-size: 0.7rem; color: var(--muted); }
+
+    .nudge-box { border-inline-start: 4px solid var(--gold); background: var(--gold-soft); padding: 11px 14px; border-radius: 12px; font-size: 0.9rem; margin: 10px 0; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .pill { border: 1px solid var(--border); background: var(--bg-elev); color: var(--ink); padding: 7px 13px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.84rem; }
+    .pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    input { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.92rem; background: var(--bg); color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn { border: none; border-radius: 12px; padding: 10px 15px; font-weight: 700; cursor: pointer; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-soft { background: var(--brand-soft); color: var(--brand); }
+    .handoff { white-space: pre-line; background: var(--bg); border: 1px dashed var(--gold); border-radius: 14px; padding: 12px; font-size: 0.88rem; margin-top: 10px; }
+
+    .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
+    .prayer-box { border: 1px solid var(--border); border-radius: 16px; padding: 12px; background: var(--bg); display: grid; gap: 4px; text-align: center; }
+    .prayer-box.next { border-color: var(--gold); background: var(--gold-soft); }
+    .prayer-time { font-size: 1.05rem; font-weight: 800; color: var(--brand); }
+
+    .adhkar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+    .adhkar-card { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .adhkar-card ul { margin: 8px 0 0; padding-inline-start: 18px; line-height: 1.9; }
+
+    .room-grid, .ex-grid, .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 12px; margin-top: 10px; }
+    .room-card, .ex-card, .story-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 16px;
+      text-align: start; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    }
+    .room-card { cursor: default; }
+    .ex-card:hover, .story-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .ex-art-wrap {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px; display: grid; place-items: center; margin-bottom: 8px;
+    }
+    .story-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--terra); background: var(--terra-soft); padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .story-summary { margin: 6px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .story-more { font-size: 0.83rem; font-weight: 800; color: var(--brand); margin-top: 10px; display: inline-block; }
+
+    .timer { font-size: 2rem; font-weight: 800; color: var(--brand); text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
+    .progress-wrap { height: 10px; background: var(--bg-elev); border-radius: 999px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), var(--gold)); transition: width 0.4s; }
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; margin-top: 10px; }
+    .check-item { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; }
+
+    .tasbih-box { text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-top: 14px; }
+    .tasbih-num { font-size: 2.6rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .breath-circle {
+      width: 124px; height: 124px; border-radius: 50%; margin: 12px auto;
+      display: grid; place-items: center; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--gold));
+      transition: transform 1s ease;
+    }
+
+    .game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; max-width: 420px; }
+    .tile { aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--border); background: var(--brand-soft); color: var(--brand); font-size: 1.3rem; font-weight: 800; cursor: pointer; }
+    .tile.revealed, .tile.matched { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .square-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 340px; margin: 12px auto; }
+    .sq-btn { height: 104px; border-radius: 20px; border: 3px solid transparent; cursor: pointer; transition: transform 0.12s; }
+    .sq-btn:active { transform: scale(0.96); }
+    .sudoku-grid { display: grid; grid-template-columns: repeat(9, 1fr); max-width: 396px; margin: 10px auto; border: 2px solid var(--brand); border-radius: 10px; overflow: hidden; }
+    .sudoku-cell { aspect-ratio: 1; border: 1px solid var(--border); text-align: center; font-size: 1rem; font-weight: 800; padding: 0; border-radius: 0; background: var(--bg-elev); color: var(--ink); }
+    .sudoku-cell.fixed { background: var(--brand-soft); color: var(--brand); }
+    .sudoku-cell:nth-child(3n) { border-inline-end: 2px solid var(--brand); }
+
+    .dial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-top: 10px; }
+    .dial-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: var(--ink); background: var(--bg); font-weight: 700; gap: 10px; }
+    .dial-num { color: var(--danger); font-weight: 800; font-size: 0.92rem; word-break: break-all; }
+
+    .stats-footer-card { display: grid; gap: 14px; }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .anim-float { animation: gentleFloat 2.8s ease-in-out infinite; transform-origin: center; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15,20,18,0.62); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; }
+    .modal { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 24px; max-width: 640px; width: 100%; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); max-height: 86vh; overflow-y: auto; }
+    .modal-art { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: grid; place-items: center; margin: 10px 0 14px; }
+    .full-story-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .hidden { display: none !important; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">🌴</div>
+        <div>
+          <div class="brand-title" id="t-appTitle">أصدقاء المرافق</div>
+          <div class="brand-sub" id="t-appSub">مساندة غير طبية بروح الضيافة السعودية</div>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button class="icon-btn" id="themeBtn" type="button">🌙</button>
+        <button class="lang-btn" id="langBtn" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="jump-bar">
+    <a class="jump-chip" href="#sec-checkin" id="j-checkin">الحالة</a>
+    <a class="jump-chip" href="#sec-room" id="j-room">صحة الغرفة</a>
+    <a class="jump-chip" href="#sec-exercise" id="j-exercise">تمارين ومشي</a>
+    <a class="jump-chip" href="#sec-breath" id="j-breath">التنفس</a>
+    <a class="jump-chip" href="#sec-prayer" id="j-prayer">الصلاة والأذكار</a>
+    <a class="jump-chip" href="#sec-quran" id="j-quran">القرآن والأدعية</a>
+    <a class="jump-chip" href="#sec-stories" id="j-stories">القصص</a>
+    <a class="jump-chip" href="#sec-games" id="j-games">الألعاب</a>
+    <a class="jump-chip" href="#sec-numbers" id="j-numbers">أرقام مهمة</a>
+    <a class="jump-chip" href="#sec-contact" id="j-contact">التواصل</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="sadu-stripe"></div>
+      <h1 id="t-heroTitle">أصدقاء المرافق</h1>
+      <p id="t-heroDesc">رفيقك اليومي لمتابعة الراحة والنوم، تهوية الغرفة والنظافة، التمارين المرسومة، المشي والتنفس، مواقيت الصلاة وأذكار الصباح والمساء والتسبيح، القرآن والأدعية، القصص، والألعاب المتدرجة.</p>
+    </section>
+
+    <section class="heritage-strip">
+      <button class="heritage-tile ht-1" type="button" data-ksa="alula">
+        <span class="ht-emoji">🏜️</span>
+        <div><div class="ht-title" id="ht1-t">العُلا والصحراء</div><div class="ht-sub" id="ht1-s">سكينة الرمال والدفء</div></div>
+      </button>
+      <button class="heritage-tile ht-2" type="button" data-ksa="diriyah">
+        <span class="ht-emoji">🌴</span>
+        <div><div class="ht-title" id="ht2-t">الدرعية والنخيل</div><div class="ht-sub" id="ht2-s">أصالة وثبات وطمأنينة</div></div>
+      </button>
+      <button class="heritage-tile ht-3" type="button" data-ksa="coffee">
+        <span class="ht-emoji">☕</span>
+        <div><div class="ht-title" id="ht3-t">القهوة السعودية</div><div class="ht-sub" id="ht3-s">روح الضيافة والمؤازرة</div></div>
+      </button>
+    </section>
+
+    <div class="notice" id="t-notice"></div>
+
+    <!-- CHECK-IN -->
+    <section class="card" id="sec-checkin">
+      <div class="card-head">
+        <h2 id="t-checkinTitle"></h2>
+        <span class="muted" id="todayDateLbl"></span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="scoreVal">--</div><div class="lbl" id="t-scoreLbl"></div></div>
+        <div class="kpi"><div class="val" id="streakVal">0</div><div class="lbl" id="t-streakLbl"></div></div>
+        <div class="kpi"><div class="val" id="logsVal">0</div><div class="lbl" id="t-logsLbl"></div></div>
+      </div>
+      <div class="chart" id="weekChart"></div>
+      <div class="nudge-box" id="nudgeBox"></div>
+
+      <strong id="t-sleepLbl"></strong>
+      <div class="pills" id="sleepPills">
+        <button class="pill" data-sleep="35">&lt; 4h</button>
+        <button class="pill" data-sleep="60">4–6h</button>
+        <button class="pill" data-sleep="80">6–7h</button>
+        <button class="pill active" data-sleep="95">7–8h</button>
+        <button class="pill" data-sleep="100">8h+</button>
+      </div>
+      <strong id="t-moodLbl"></strong>
+      <div class="pills" id="moodPills">
+        <button class="pill" data-mood="1">1 😣</button>
+        <button class="pill" data-mood="2">2 😔</button>
+        <button class="pill active" data-mood="3">3 😐</button>
+        <button class="pill" data-mood="4">4 🙂</button>
+        <button class="pill" data-mood="5">5 🌿</button>
+      </div>
+      <div class="two-col">
+        <div><label class="muted" id="t-coverLbl"></label><input id="coverInput" type="text" /></div>
+        <div><label class="muted" id="t-noteLbl"></label><input id="noteInput" type="text" /></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="saveBtn" type="button"></button>
+        <button class="btn btn-soft" id="exportBtn" type="button"></button>
+      </div>
+      <div class="handoff" id="handoffBox"></div>
+      <div class="row"><button class="btn btn-gold" id="copyHandoffBtn" type="button"></button></div>
+    </section>
+
+    <!-- ROOM HEALTH -->
+    <section class="card" id="sec-room">
+      <h2 id="t-roomTitle"></h2>
+      <p class="muted" id="t-roomSub"></p>
+      <div class="room-grid" id="roomGrid"></div>
+    </section>
+
+    <!-- EXERCISES & WALKING TIMER -->
+    <section class="card" id="sec-exercise">
+      <h2 id="t-exTitle"></h2>
+      <p class="muted" id="t-exSub"></p>
+      <div class="ex-grid" id="exGrid"></div>
+
+      <div class="room-card" style="margin-top:14px;">
+        <strong id="t-walkSub"></strong>
+        <div class="pills" id="walkPills">
+          <button class="pill active" data-min="3">3 min</button>
+          <button class="pill" data-min="5">5 min</button>
+          <button class="pill" data-min="10">10 min</button>
+        </div>
+        <div class="timer" id="walkTimer">03:00</div>
+        <div class="progress-wrap"><div class="progress-fill" id="walkProgress"></div></div>
+        <div class="row" style="justify-content:center;">
+          <button class="btn btn-primary" id="walkStartBtn" type="button"></button>
+          <button class="btn btn-soft" id="walkResetBtn" type="button"></button>
+        </div>
+      </div>
+
+      <h3 style="margin:16px 0 6px; font-size:1.02rem;" id="t-needsTitle"></h3>
+      <div class="checklist" id="needsList"></div>
+    </section>
+
+    <!-- BREATHING TIMER -->
+    <section class="card" id="sec-breath">
+      <h2 id="t-breathTitle"></h2>
+      <p class="muted" id="t-breathSub"></p>
+      <div class="breath-circle" id="breathCircle">4s</div>
+      <div class="timer" id="breathPhase"></div>
+      <div class="row" style="justify-content:center;">
+        <button class="btn btn-primary" id="breathStartBtn" type="button"></button>
+        <button class="btn btn-soft" id="breathStopBtn" type="button"></button>
+      </div>
+    </section>
+
+    <!-- PRAYER, MORNING & NIGHT PRAYERS + TASBIH COUNTER -->
+    <section class="card" id="sec-prayer">
+      <div class="card-head">
+        <h2 id="t-prayerTitle"></h2>
+        <button class="btn btn-soft" id="notifyBtn" type="button"></button>
+      </div>
+      <div class="nudge-box" id="prayerStatus"></div>
+      <div class="prayer-grid" id="prayerGrid"></div>
+
+      <div class="adhkar-grid">
+        <div class="adhkar-card">
+          <strong id="t-morningTitle"></strong>
+          <ul id="morningList"></ul>
+        </div>
+        <div class="adhkar-card">
+          <strong id="t-nightTitle"></strong>
+          <ul id="nightList"></ul>
+        </div>
+      </div>
+
+      <div class="tasbih-box">
+        <strong id="t-tasbihTitle"></strong>
+        <div class="pills" id="tasbihTargets" style="justify-content:center;">
+          <button class="pill active" data-target="33">33</button>
+          <button class="pill" data-target="100">100</button>
+        </div>
+        <div class="tasbih-num" id="tasbihCount">0</div>
+        <div class="muted" id="tasbihGoal">0 / 33</div>
+        <div class="row" style="justify-content:center;">
+          <button class="btn btn-primary" id="tasbihAddBtn" type="button"></button>
+          <button class="btn btn-soft" id="tasbihResetBtn" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QURAN & DUAA -->
+    <section class="card" id="sec-quran">
+      <div class="card-head">
+        <h2 id="t-quranTitle"></h2>
+        <a class="btn btn-soft" href="https://quran.com" target="_blank" rel="noopener">Quran.com ↗</a>
+      </div>
+      <div class="pills" id="duaaTabs">
+        <button class="pill active" data-dtab="healing" id="dt-healing"></button>
+        <button class="pill" data-dtab="patience" id="dt-patience"></button>
+        <button class="pill" data-dtab="surahs" id="dt-surahs"></button>
+      </div>
+      <div class="room-card" id="duaaContent" style="font-size:1.02rem; line-height:1.95;"></div>
+    </section>
+
+    <!-- STORIES -->
+    <section class="card" id="sec-stories">
+      <h2 id="t-storiesTitle"></h2>
+      <p class="muted" id="t-storiesSub"></p>
+      <div class="story-grid" id="storiesGrid"></div>
+    </section>
+
+    <!-- LEVELED GAMES + SUDOKU -->
+    <section class="card" id="sec-games">
+      <div class="card-head">
+        <h2 id="t-gamesTitle"></h2>
+        <span class="muted" id="gameMeta"></span>
+      </div>
+      <div class="pills" id="gameSwitch">
+        <button class="pill active" data-game="memory" id="gt-memory"></button>
+        <button class="pill" data-game="sequence" id="gt-seq"></button>
+        <button class="pill" data-game="squares" id="gt-squares"></button>
+        <button class="pill" data-game="sudoku" id="gt-sudoku">Sudoku</button>
+      </div>
+      <div class="pills" id="levelSwitch">
+        <button class="pill active" data-lvl="easy" id="lvl-easy"></button>
+        <button class="pill" data-lvl="medium" id="lvl-medium"></button>
+        <button class="pill" data-lvl="hard" id="lvl-hard"></button>
+      </div>
+
+      <div id="gameMemory">
+        <div class="game-grid" id="memGrid"></div>
+        <div class="row"><button class="btn btn-soft" id="memResetBtn" type="button"></button></div>
+      </div>
+      <div id="gameSequence" class="hidden">
+        <p class="muted" id="seqInfo"></p>
+        <div class="game-grid" id="seqGrid"></div>
+      </div>
+      <div id="gameSquares" class="hidden">
+        <p class="muted" id="sqInfo" style="text-align:center;"></p>
+        <div class="square-grid" id="sqGrid"></div>
+        <div class="muted" id="sqStatus" style="text-align:center; font-weight:700;"></div>
+      </div>
+      <div id="gameSudoku" class="hidden">
+        <p class="muted" id="sudokuInfo" style="text-align:center;"></p>
+        <div class="sudoku-grid" id="sudokuGrid"></div>
+        <div class="row" style="justify-content:center;">
+          <button class="btn btn-primary" id="checkSudokuBtn" type="button"></button>
+          <button class="btn btn-soft" id="newSudokuBtn" type="button"></button>
+        </div>
+        <div class="muted" id="sudokuStatus" style="text-align:center; margin-top:8px; font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- IMPORTANT NUMBERS -->
+    <section class="card" id="sec-numbers">
+      <h2 id="t-numbersTitle"></h2>
+      <div class="dial-grid">
+        <a class="dial-card" href="tel:911"><span id="d-911"></span><span class="dial-num">911</span></a>
+        <a class="dial-card" href="tel:997"><span id="d-997"></span><span class="dial-num">997</span></a>
+        <a class="dial-card" href="tel:998"><span id="d-998"></span><span class="dial-num">998</span></a>
+        <a class="dial-card" href="tel:999"><span id="d-999"></span><span class="dial-num">999</span></a>
+        <a class="dial-card" href="tel:937"><span id="d-937"></span><span class="dial-num">937</span></a>
+      </div>
+    </section>
+
+    <!-- END: LIVE COUNTER + CONTACT EMAIL -->
+    <section class="card stats-footer-card" id="sec-contact">
+      <h2 id="t-statsTitle"></h2>
+      <div class="stat-row">
+        <div class="kpi"><div class="val" id="deviceOpensVal">1</div><div class="lbl" id="t-deviceOpensLbl"></div></div>
+        <div class="kpi"><div class="val" id="uniqueOpensVal">—</div><div class="lbl" id="t-uniqueOpensLbl"></div></div>
+        <div class="kpi"><div class="val" id="totalOpensVal">—</div><div class="lbl" id="t-totalOpensLbl"></div></div>
+      </div>
+
+      <h2 id="t-contactTitle" style="margin-top:6px;"></h2>
+      <div class="dial-grid">
+        <a class="dial-card" href="mailto:Friendsofacaregiver@gmail.com">
+          <span id="t-contactLine"></span>
+          <span class="dial-num">Friendsofacaregiver@gmail.com</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="infoModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="card-head">
+        <span class="story-tag" id="mTag"></span>
+        <button class="icon-btn" id="mCloseBtn" type="button">✕</button>
+      </div>
+      <h2 id="mTitle" style="margin-bottom:8px;"></h2>
+      <div class="modal-art hidden" id="mArt"></div>
+      <div class="timer hidden" id="mTimer">00:30</div>
+      <p id="mSummary" style="font-size:1rem; line-height:1.9;"></p>
+
+      <div id="mStoryActions" class="row hidden">
+        <button class="btn btn-primary" id="mReadMoreBtn" type="button"></button>
+      </div>
+      <div class="full-story-box hidden" id="mFullBox">
+        <p id="mFullStory" style="font-size:0.98rem; line-height:2; margin:0 0 12px;"></p>
+        <div class="nudge-box" id="mMainIdea"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="t-footer"></footer>
+
+  <script>
+    /* ============================================================
+       STORAGE
+       ============================================================ */
+    const KEY = 'caregiver_asdiqa_v10';
+    const LEGACY_KEY = 'caregiver_asdiqa_v9';
+    const STATS_CACHE_KEY = 'caregiver_asdiqa_stats_cache_v1';
+    const JOINED_KEY = 'caregiver_asdiqa_joined_v1';
+
+    // Live counter endpoint (Cloudflare Worker + Durable Object, deployed for this site)
+    const COUNTER_BASE = 'https://asdiqa-counter.asdiqa-caregiver.workers.dev';
+
+    const DEFAULT_PRAYERS = { fajr: '05:30', dhuhr: '12:25', asr: '15:15', maghrib: '17:45', isha: '19:15' };
+
+    const DEFAULT_STATE = {
+      lang: 'ar', theme: 'light', sleepScore: 95, mood: 3, streak: 0, lastDate: null,
+      logs: [], cover: '', note: '', deviceOpens: 0, tasbih: 0, tasbihTarget: 33
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY) || '{}';
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, DEFAULT_STATE, parsed && typeof parsed === 'object' ? parsed : {});
+      } catch (_) {
+        return Object.assign({}, DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    state.deviceOpens = (Number(state.deviceOpens) || 0) + 1;
+    if (!Array.isArray(state.logs)) state.logs = [];
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    const EX_CARTOONS = [
+      `<svg width="170" height="96" viewBox="0 0 180 106" fill="none"><g class="anim-float"><path d="M52 94 C56 70, 74 62, 90 62 C106 62, 124 70, 128 94" fill="#1e5641"/><circle cx="90" cy="43" r="16" fill="#f3d2a6" stroke="#1f2421" stroke-width="2.5"/><path d="M56 38 A36 20 0 0 1 124 38" stroke="#b8893c" stroke-width="3.5" stroke-dasharray="6 5"/></g></svg>`,
+      `<svg width="170" height="96" viewBox="0 0 180 106" fill="none"><g class="anim-float"><path d="M38 96 C46 65, 68 58, 90 58 C112 58, 134 65, 142 96" fill="#2d7a5e"/><circle cx="90" cy="36" r="15" fill="#f3d2a6" stroke="#1f2421" stroke-width="2.5"/><path d="M38 60 C48 38, 66 38, 72 56" stroke="#b8893c" stroke-width="3"/></g></svg>`,
+      `<svg width="170" height="96" viewBox="0 0 180 106" fill="none"><g class="anim-float"><rect x="64" y="46" width="54" height="36" rx="14" fill="#f3d2a6" stroke="#1f2421" stroke-width="2.5"/><rect x="70" y="20" width="9" height="30" rx="4.5" fill="#f3d2a6" stroke="#1f2421" stroke-width="2.2"/><rect x="84" y="15" width="9" height="35" rx="4.5" fill="#f3d2a6" stroke="#1f2421" stroke-width="2.2"/><rect x="98" y="20" width="9" height="30" rx="4.5" fill="#f3d2a6" stroke="#1f2421" stroke-width="2.2"/></g></svg>`,
+      `<svg width="170" height="96" viewBox="0 0 180 106" fill="none"><rect x="36" y="80" width="108" height="11" rx="5.5" fill="#d9cbb7"/><g class="anim-float"><path d="M58 80 L94 46 L124 80 Z" fill="#1e5641"/><path d="M94 34 V15 M86 23 L94 14 L102 23" stroke="#b8893c" stroke-width="3.2" stroke-linecap="round"/></g></svg>`
+    ];
+
+    const T = {
+      ar: {
+        dir: 'rtl', toggle: 'English',
+        appTitle: 'أصدقاء المرافق', appSub: 'مساندة غير طبية بروح الضيافة السعودية',
+        heroTitle: 'أصدقاء المرافق',
+        heroDesc: 'رفيقك اليومي لمتابعة الراحة والنوم، تهوية الغرفة والنظافة، التمارين المرسومة، المشي والتنفس، مواقيت الصلاة وأذكار الصباح والمساء والتسبيح، القرآن والأدعية، القصص، والألعاب المتدرجة.',
+        ht: [['العُلا والصحراء','سكينة الرمال والدفء'], ['الدرعية والنخيل','أصالة وثبات وطمأنينة'], ['القهوة السعودية','روح الضيافة والمؤازرة']],
+        ksaInfo: {
+          alula: ['فخر العُلا', 'المملكة العربية السعودية أرض الجمال والسكينة؛ صخور العُلا وهدوء صحرائها يذكّراننا بأن العظمة والثبات يرافقان أبناء هذا الوطن في كل حال، وأن الصبر والوفاء هما سرّ صمود المرافقين في أوقات الشدة.'],
+          diriyah: ['أصالة الدرعية', 'من جذور الدرعية ونخيلها وُلدت قيم التكاتف والمروءة والوقوف مع الجار والمرافق حتى يكتمل الشفاء، فالمملكة دوماً مدرسة في العطاء والرحمة.'],
+          coffee: ['كرم الضيافة', 'فنجان القهوة السعودية رمز الكرم والاحتواء؛ وفي المستشفى يمثل لفتة إنسانية تخفف عن المرافق وتمنحه نفساً جديداً ليكمل مهمته النبيلة.']
+        },
+        notice: 'تنبيه: هذا التطبيق للدعم غير الطبي والتوعية فقط ولا يغني عن الطاقم الطبي أو الطوارئ. المحتوى ثابت وغير قابل للتعديل.',
+        jump: ['الحالة','صحة الغرفة','تمارين ومشي','التنفس','الصلاة والأذكار','القرآن والأدعية','القصص','الألعاب','أرقام مهمة','التواصل'],
+        checkinTitle: 'تسجيل الحالة ومؤشر الراحة', scoreLbl: 'مؤشر الراحة /100', streakLbl: 'السلسلة', logsLbl: 'التسجيلات',
+        sleepLbl: 'ساعات النوم في آخر 24 ساعة', moodLbl: 'تقييم اليوم والمزاج (1–5)',
+        coverLbl: 'مَن يستلم المناوبة القادمة؟', coverPh: 'مثال: أخي - 4:00 م',
+        noteLbl: 'سؤال أو ملاحظة للجولة', notePh: 'اكتب سؤالك...',
+        saveBtn: 'حفظ', exportBtn: 'تصدير', copyHandoffBtn: 'نسخ بطاقة التسليم',
+        roomTitle: 'صحة الغرفة والنظافة', roomSub: 'تهوية الغرفة، تعقيم اليدين، ترتيب المكان، لبس الكمامة، والهدوء.',
+        roomItems: [
+          ['🌬️','تهوية الغرفة','افتح النافذة أو اطلب تجديد الهواء وفق تعليمات القسم.'],
+          ['🧴','تعقيم اليدين','عقّم يديك قبل وبعد لمس الأسطح أو الطعام.'],
+          ['🧹','ترتيب المكان','أبقِ الممر حول السرير خالياً من الأغراض.'],
+          ['😷','لبس الكمامة','ارتدِ الكمامة عند الحاجة أو حسب تعليمات مكافحة العدوى.']
+        ],
+        exTitle: 'التمارين والمشي', exSub: 'اضغط على أي تمرين لعرض الرسم المتحرك ومؤقت 30 ثانية.',
+        exercises: [
+          ['تمدد الرقبة','أمِل رأسك يميناً ثم يساراً برفق 15 ثانية لكل جهة.','التركيز على تنفس هادئ دون شد مفاجئ.'],
+          ['تدوير الأكتاف','ارفع الكتفين وأدرهما للخلف 10 مرات ببطء.','ممتاز بعد الجلوس الطويل على كرسي المرافق.'],
+          ['إطالة المعصم','افتح وأغلق أصابعك ومدّ المعصم لتخفيف إجهاد الهاتف.','كرر 3 جولات قصيرة.'],
+          ['رفع الكعبين','ارفع كعبيك ثم أنزلهما 12 مرة لتنشيط الدورة.','يمكن أداؤه جالساً أو واقفاً.']
+        ],
+        walkSub: 'مؤقت المشي في الممر', walkStart: 'ابدأ', walkReset: 'إعادة',
+        needsTitle: 'احتياجات المرافق',
+        needs: ['ماء / شاي / قهوة', 'وجبة خفيفة', 'شاحن الهاتف', 'أدوات شخصية', 'تنسيق مناوبة بديلة'],
+        breathTitle: 'تمرين التنفس المهدئ (4-4-4-4)', breathSub: 'شهيق 4 ثوانٍ، حبس 4 ثوانٍ، زفير 4 ثوانٍ، ثم توقف 4 ثوانٍ.',
+        breathStart: 'ابدأ التنفس', breathStop: 'إيقاف',
+        breathPhases: ['شهيق', 'احبس', 'زفير', 'انتظر'],
+        prayerTitle: 'مواقيت الصلاة وأذكار الصباح والمساء', notifyBtn: 'تنبيه',
+        prayerNames: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' },
+        morningTitle: 'أذكار الصباح',
+        morningPrayers: [
+          'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.',
+          'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.',
+          'اللهم إني أسألك العافية في الدنيا والآخرة.'
+        ],
+        nightTitle: 'أذكار المساء',
+        nightPrayers: [
+          'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.',
+          'أعوذ بكلمات الله التامات من شر ما خلق.',
+          'اللهم رب الناس أذهب البأس، واشفِ أنت الشافي.'
+        ],
+        tasbihTitle: 'عداد التسبيح والذكر', tasbihAdd: '+ سبّح', tasbihReset: 'تصفير',
+        quranTitle: 'القرآن والأدعية', dtHealing: 'الشفاء', dtPatience: 'الصبر', dtSurahs: 'سور قصيرة',
+        duaa: {
+          healing: '• اللهم رب الناس أذهب البأس، واشفِ أنت الشافي، لا شفاء إلا شفاؤك.<br/>• اللهم ألبس مريضنا ثوب الصحة والعافية.',
+          patience: '• ربّ إني مسّني الضرّ وأنت أرحم الراحمين.<br/>• حسبي الله لا إله إلا هو عليه توكلت.',
+          surahs: '• سورة الفاتحة • الإخلاص والمعوذتين • آية الكرسي.'
+        },
+        storiesTitle: 'القصص', storiesSub: 'ملخص كل قصة على البطاقة، وعند فتحها اضغط «اقرأ القصة كاملة» في الأسفل.',
+        readSummaryBtn: 'عرض الملخص ←',
+        readMoreBtn: 'اقرأ القصة كاملة',
+        mainIdeaPrefix: 'الفكرة الرئيسية: ',
+        stories: [
+          {
+            tag: 'أنبياء', title: 'نبي الله أيوب',
+            summary: 'ملخص: صبر نبي الله أيوب على مرض طويل وفقدٍ شديد ودعا ربه بيقين حتى جاءه الشفاء.',
+            full: 'من البداية إلى النهاية: كان نبي الله أيوب من عباد الله الصالحين الذين أنعم الله عليهم بالخير والأسرة، ثم ابتُلي بمرض طويل وفقدانٍ شديد لم يضعف أمامه إيمانه. لم يشكُ للناس ولم يترك ذكر ربه، بل ظلّ يدعو بتواضع وصدق «ربّ إني مسّني الضرّ وأنت أرحم الراحمين»، فاستجاب الله له وأزال عنه الضرّ وأعاد إليه العافية والسكينة.',
+            idea: 'الثبات والصبر مع الدعاء الصادق يبقيان القلب مطمئناً حتى يأتي الفرج.'
+          },
+          {
+            tag: 'أنبياء', title: 'نبي الله يعقوب',
+            summary: 'ملخص: واجه فراق أحبّته سنوات طويلة بصبر جميل وأمل دائم حتى جمع الله شمله.',
+            full: 'من البداية إلى النهاية: مرّ نبي الله يعقوب بتجربة فراق قاسية امتدت لسنوات طويلة، ومع شدة الحزن لم ييأس من رحمة الله ولم يفقد رجاءه. كان يجدّد يقينه في كل يوم ويوصي أبناءه بالبحث والأمل حتى اجتمع شملهم من جديد في طمأنينة وكرامة.',
+            idea: 'الأمل في رحمة الله يحمي الإنسان من الانهيار في الفترات الطويلة.'
+          },
+          {
+            tag: 'أنبياء', title: 'نبي الله موسى',
+            summary: 'ملخص: حين ضاقت الطرق وواجه الخطر ثبت بيقينه وقال إن معي ربي سيهدين.',
+            full: 'من البداية إلى النهاية: عندما واجه نبي الله موسى ومن معه موقفاً بدا فيه الطريق مسدوداً من كل جانب، لم يتراجع يقينه. قال بثبات «كلا إن معي ربي سيهدين»، ففتح الله له مخرجاً لم يكن في حسبان أحد.',
+            idea: 'اليقين بالله يمنح الشجاعة والوضوح عندما تشتد المواقف.'
+          },
+          {
+            tag: 'تاريخ', title: 'فلورنس نايتنجيل',
+            summary: 'ملخص: غيّرت معايير الرعاية بالتركيز على النظافة والتهوية وتنظيم شؤون المرافقين.',
+            full: 'من البداية إلى النهاية: في أوقات الأزمات الصحية والمستشفيات المزدحمة، لاحظت فلورنس نايتنجيل أن الفوضى وقلة التهوية يزيدان المعاناة. عملت على إدخال نظام واضح للنظافة والتهوية وتوزيع المهام وتدوين الملاحظات، مما جعل الرعاية أكثر أماناً واستدامة.',
+            idea: 'البيئة النظيفة والمنظمة تحمي المرضى والمرافقين معاً.'
+          },
+          {
+            tag: 'تاريخ', title: 'ابن سينا',
+            summary: 'ملخص: ربط بين النوم والهواء النقي والاعتدال النفسي كركائز لدعم التعافي.',
+            full: 'من البداية إلى النهاية: في مؤلفاته الطبية القديمة، أكد ابن سينا أن الجسد لا يُنظر إليه بمعزل عن النوم الكافي والهواء النقي والسكينة النفسية. وقد بقيت هذه المبادئ حاضرة كإرشادات عامة للراحة والاتزان.',
+            idea: 'الراحة والنوم جزء أساسي من القدرة على الاستمرار.'
+          },
+          {
+            tag: 'مرافق', title: 'قصة تناوب الأسرة',
+            summary: 'ملخص: تقسيم المناوبة وكتابة الأسئلة قبل الجولة خفّفا إنهاك الإقامة الطويلة.',
+            full: 'من البداية إلى النهاية: بدأ أحد المرافقين إقامته وحده فغلب عليه السهر والإرهاق وتشتتت أسئلته وقت مرور الطبيب. بعد الاتفاق مع إخوته على جدول تناوب واضح ودفتر صغير للأسئلة، استعاد قسطاً من النوم وأصبح أكثر هدوءاً في دعم مريضه.',
+            idea: 'مشاركة المسؤولية والعناية بالنفس استمرار للعطاء.'
+          }
+        ],
+        gamesTitle: 'ألعاب متدرجة (سهل ← متوسط ← صعب)', gtMemory: 'مطابقة', gtSeq: 'تسلسل', gtSquares: 'مربعات متشابهة',
+        lvlEasy: 'سهل', lvlMed: 'متوسط', lvlHard: 'صعب',
+        memReset: 'إعادة', seqInfo: 'اضغط الأرقام بالترتيب.', sqInfo: 'اختر المربعين المتشابهين دون أسماء.',
+        sudokuInfo: 'أكمل الصفوف والأعمدة والمربعات 3×3 بالأرقام 1–9.', checkSudoku: 'تحقق', newSudoku: 'شبكة جديدة',
+        numbersTitle: 'أرقام مهمة في السعودية',
+        d911: 'الطوارئ الموحدة', d997: 'الهلال الأحمر', d998: 'الدفاع المدني', d999: 'الشرطة', d937: 'الصحة 937',
+        statsTitle: 'إحصاءات الفتح والانضمام',
+        deviceOpensLbl: 'فتحات هذا الجهاز', uniqueOpensLbl: 'زوار فريدون', totalOpensLbl: 'إجمالي الفتحات',
+        contactTitle: 'التواصل', contactLine: 'تواصل معنا عبر البريد',
+        footer: 'أصدقاء المرافق • نسخة ويب محلية غير طبية (ثابتة) • 2026'
+      },
+      en: {
+        dir: 'ltr', toggle: 'العربية',
+        appTitle: 'Friends of the Caregiver', appSub: 'Non-clinical support inspired by Saudi hospitality',
+        heroTitle: 'Friends of the Caregiver',
+        heroDesc: 'Track rest and mood, keep room airflow and hygiene steady, view illustrated exercises, walk & breathe, view prayers, morning/night prayers & tasbih, read stories, and play leveled games.',
+        ht: [['AlUla & Desert','Warm sands & stillness'], ['Diriyah & Palms','Heritage & strength'], ['Saudi Coffee','Hospitality & care']],
+        ksaInfo: {
+          alula: ['Pride of AlUla', 'Saudi Arabia’s landscapes and quiet heritage reflect endurance, warmth, and dignity through every season—reminding caregivers that steadiness carries families through long nights.'],
+          diriyah: ['Roots of Diriyah', 'From Diriyah’s palms and history grew a culture of solidarity that stands beside every family in need until recovery.'],
+          coffee: ['Saudi Hospitality', 'Saudi coffee symbolizes generosity and presence—a comforting reminder that caregivers are never alone.']
+        },
+        notice: 'Notice: For general wellness and non-medical support only; content is locked and read-only.',
+        jump: ['Check-In','Room Health','Exercises & Walk','Breathing','Prayer & Adhkar','Quran & Duaas','Stories','Games','Key Numbers','Contact'],
+        checkinTitle: 'Check-In & Comfort Score', scoreLbl: 'Comfort /100', streakLbl: 'Streak', logsLbl: 'Logs',
+        sleepLbl: 'Hours slept in last 24h', moodLbl: 'Rate your day & mood (1–5)',
+        coverLbl: 'Who covers the next shift?', coverPh: 'e.g., Brother — 4:00 PM',
+        noteLbl: 'Question or note for rounds', notePh: 'Write your note...',
+        saveBtn: 'Save', exportBtn: 'Export', copyHandoffBtn: 'Copy Handoff Card',
+        roomTitle: 'Room Health & Hygiene', roomSub: 'Airflow, hand sanitizer, tidiness, face masks, and quiet rest.',
+        roomItems: [
+          ['🌬️','Air the Room','Open the window briefly or ask staff when permitted.'],
+          ['🧴','Hand Sanitizer','Sanitize before and after touching surfaces or food.'],
+          ['🧹','Keep It Tidy','Keep pathways around the bed clear.'],
+          ['😷','Face Mask','Wear a mask when needed or per infection-control rules.']
+        ],
+        exTitle: 'Exercises & Walk', exSub: 'Tap any exercise for an animated drawing and 30s timer.',
+        exercises: [
+          ['Neck Release','Tilt gently right then left for 15s each.','Keep breathing slow and relaxed.'],
+          ['Shoulder Rolls','Lift and roll shoulders backward 10 times.','Great after long chair hours.'],
+          ['Wrist Stretch','Open and close fingers to ease phone strain.','Repeat 3 short rounds.'],
+          ['Heel Raises','Lift and lower heels 12 times.','Can be done seated or standing.']
+        ],
+        walkSub: 'Corridor Walk Timer', walkStart: 'Start', walkReset: 'Reset',
+        needsTitle: 'Caregiver Needs',
+        needs: ['Water / Tea / Coffee', 'Light snack', 'Phone charger', 'Toiletries', 'Relief shift'],
+        breathTitle: 'Calm Breathing (4-4-4-4)', breathSub: 'Inhale 4s, hold 4s, exhale 4s, rest 4s.',
+        breathStart: 'Start Breathing', breathStop: 'Stop',
+        breathPhases: ['Inhale', 'Hold', 'Exhale', 'Rest'],
+        prayerTitle: 'Prayer Times, Morning & Night Prayers', notifyBtn: 'Alerts',
+        prayerNames: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
+        morningTitle: 'Morning Prayers',
+        morningPrayers: [
+          'We have reached the morning and all sovereignty belongs to Allah.',
+          'O Allah, by You we enter the morning, by You we enter the evening, and to You is the return.',
+          'O Allah, I ask You for well-being in this world and the hereafter.'
+        ],
+        nightTitle: 'Night Prayers',
+        nightPrayers: [
+          'We have reached the evening and all sovereignty belongs to Allah.',
+          'I seek refuge in the perfect words of Allah from the evil of what He created.',
+          'O Lord of mankind, remove the hardship and heal.'
+        ],
+        tasbihTitle: 'Tasbih & Dhikr Counter', tasbihAdd: '+ Count', tasbihReset: 'Reset',
+        quranTitle: 'Quran & Duaas', dtHealing: 'Healing', dtPatience: 'Patience', dtSurahs: 'Surahs',
+        duaa: {
+          healing: '• O Lord of mankind, remove the hardship and heal.<br/>• Grant our patient complete recovery.',
+          patience: '• My Lord, adversity has touched me, and You are Most Merciful.<br/>• Sufficient for me is Allah.',
+          surahs: '• Al-Fatihah • Al-Ikhlas, Al-Falaq & An-Nas • Ayat Al-Kursi.'
+        },
+        storiesTitle: 'Stories', storiesSub: 'Summary on each card; open it and tap "Read full story" at the bottom.',
+        readSummaryBtn: 'View summary ←',
+        readMoreBtn: 'Read full story',
+        mainIdeaPrefix: 'Main idea: ',
+        stories: [
+          {
+            tag: 'Prophets', title: 'Prophet Ayyub',
+            summary: 'Summary: Endured long illness and loss with steady prayer until relief arrived.',
+            full: 'From beginning to end: Prophet Ayyub lived with gratitude and family blessings before facing a prolonged trial of illness and loss. He did not abandon his faith or turn away from supplication, calling upon his Lord with humility until relief and restoration came.',
+            idea: 'Steadfast patience paired with sincere prayer anchors the heart.'
+          },
+          {
+            tag: 'Prophets', title: 'Prophet Yaqub',
+            summary: 'Summary: Met years of separation with quiet hope until reunion.',
+            full: 'From beginning to end: Prophet Yaqub endured years of separation from loved ones without letting despair erase his trust in Allah’s mercy. He held onto hope day after day until reunion brought back peace.',
+            idea: 'Hope sustains calm through long seasons of waiting.'
+          },
+          {
+            tag: 'Prophets', title: 'Prophet Musa',
+            summary: 'Summary: Held firm certainty when paths looked closed.',
+            full: 'From beginning to end: When circumstances cornered Prophet Musa and his companions, his conviction did not break. He affirmed that his Lord was with him and would guide him, and a way forward opened.',
+            idea: 'Certainty brings clarity under pressure.'
+          },
+          {
+            tag: 'History', title: 'Florence Nightingale',
+            summary: 'Summary: Improved hospital care through ventilation, cleanliness, and structured routines.',
+            full: 'From beginning to end: During crowded crises, Florence Nightingale saw how poor airflow and disorder compounded exhaustion. Introducing clean routines, ventilation, and clear records made care safer and more sustainable.',
+            idea: 'Clean, organized environments protect both patients and caregivers.'
+          },
+          {
+            tag: 'History', title: 'Ibn Sina',
+            summary: 'Summary: Linked sleep, fresh air, and emotional balance to recovery.',
+            full: 'From beginning to end: In his medical writings, Ibn Sina emphasized that rest, sleep, fresh air, and mental balance belong alongside recovery rather than being treated as afterthoughts.',
+            idea: 'Rest is a foundational pillar of caregiving.'
+          },
+          {
+            tag: 'Caregiver', title: 'Family Shift Rotation',
+            summary: 'Summary: Rotating shifts and writing questions before rounds reduced burnout.',
+            full: 'From beginning to end: One caregiver started alone and quickly grew exhausted with scattered notes during rounds. After coordinating shift swaps with siblings and keeping a short question list, sleep improved and support stayed calm.',
+            idea: 'Shared pacing and self-care keep caregiving sustainable.'
+          }
+        ],
+        gamesTitle: 'Leveled Games (Easy → Medium → Hard)', gtMemory: 'Memory', gtSeq: 'Sequence', gtSquares: 'Matching Squares',
+        lvlEasy: 'Easy', lvlMed: 'Medium', lvlHard: 'Hard',
+        memReset: 'Restart', seqInfo: 'Tap numbers in order.', sqInfo: 'Pick the two matching squares.',
+        sudokuInfo: 'Fill rows, columns, and 3×3 boxes with 1–9.', checkSudoku: 'Check', newSudoku: 'New Grid',
+        numbersTitle: 'Important Numbers (KSA)',
+        d911: 'Unified Emergency', d997: 'Red Crescent', d998: 'Civil Defense', d999: 'Police', d937: 'Health 937',
+        statsTitle: 'Opens & Community Counter',
+        deviceOpensLbl: 'This Device Opens', uniqueOpensLbl: 'Unique Visitors', totalOpensLbl: 'Total Opens',
+        contactTitle: 'Contact', contactLine: 'Contact us at',
+        footer: 'Friends of the Caregiver • Local Non-Clinical Web App (Read-Only) • 2026'
+      }
+    };
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    const $ = (id) => document.getElementById(id);
+    const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+
+    const score = () => Math.round(state.sleepScore * 0.6 + (state.mood / 5) * 100 * 0.4);
+
+    let currentDuaa = 'healing';
+    let currentLvl = 'easy';
+    let currentGame = 'memory';
+    let modalInt = null;
+
+    function closeModal() {
+      clearInterval(modalInt); modalInt = null;
+      $('infoModal').classList.add('hidden');
+    }
+
+    function openModal({ tag, title, artSvg, summary, fullStory, mainIdea, readMoreLabel, timerSec = 0 }) {
+      clearInterval(modalInt); modalInt = null;
+      $('mTag').textContent = tag;
+      $('mTitle').textContent = title;
+
+      const art = $('mArt'), tm = $('mTimer');
+      if (artSvg) { art.innerHTML = artSvg; art.classList.remove('hidden'); } else art.classList.add('hidden');
+
+      if (timerSec > 0) {
+        let left = timerSec;
+        tm.textContent = `00:${String(left).padStart(2, '0')}`;
+        tm.classList.remove('hidden');
+        modalInt = setInterval(() => {
+          if (left > 0) { left--; tm.textContent = `00:${String(left).padStart(2, '0')}`; }
+          else { clearInterval(modalInt); modalInt = null; }
+        }, 1000);
+      } else {
+        tm.classList.add('hidden');
+      }
+
+      $('mSummary').textContent = summary;
+
+      const actions = $('mStoryActions');
+      const fullBox = $('mFullBox');
+      fullBox.classList.add('hidden');
+
+      if (fullStory) {
+        actions.classList.remove('hidden');
+        const btn = $('mReadMoreBtn');
+        btn.textContent = readMoreLabel;
+        btn.onclick = () => {
+          $('mFullStory').textContent = fullStory;
+          $('mMainIdea').textContent = mainIdea;
+          fullBox.classList.remove('hidden');
+          actions.classList.add('hidden');
+        };
+      } else {
+        actions.classList.add('hidden');
+      }
+
+      $('infoModal').classList.remove('hidden');
+    }
+
+    /* ============================================================
+       PARTIAL UPDATES (no full re-render while typing)
+       ============================================================ */
+    function updateHandoff(s = score()) {
+      const box = $('handoffBox');
+      if (!box) return;
+      box.textContent = state.lang === 'ar'
+        ? `تسليم مناوبة\nالمؤشر: ${s}/100 | المزاج: ${state.mood}/5\nالاستلام: ${state.cover || 'غير محدد'}\nملاحظات: ${state.note || 'لا يوجد'}`
+        : `Shift Handoff\nScore: ${s}/100 | Mood: ${state.mood}/5\nRelief: ${state.cover || 'Not set'}\nNotes: ${state.note || 'None'}`;
+    }
+
+    function updateKpis() {
+      const s = score();
+      setText('scoreVal', s);
+      setText('streakVal', state.streak);
+      setText('logsVal', state.logs.length);
+      setText('deviceOpensVal', state.deviceOpens);
+      setText('tasbihCount', state.tasbih);
+      setText('tasbihGoal', `${state.tasbih} / ${state.tasbihTarget}`);
+      updateHandoff(s);
+    }
+
+    function syncPills() {
+      document.querySelectorAll('#sleepPills .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.sleep) === Number(state.sleepScore)));
+      document.querySelectorAll('#moodPills .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.mood) === Number(state.mood)));
+      document.querySelectorAll('#tasbihTargets .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.target) === Number(state.tasbihTarget)));
+      document.querySelectorAll('#duaaTabs .pill').forEach(b => b.classList.toggle('active', b.dataset.dtab === currentDuaa));
+      document.querySelectorAll('#gameSwitch .pill').forEach(b => b.classList.toggle('active', b.dataset.game === currentGame));
+      document.querySelectorAll('#levelSwitch .pill').forEach(b => b.classList.toggle('active', b.dataset.lvl === currentLvl));
+    }
+
+    /* ============================================================
+       FULL RENDER
+       ============================================================ */
+    function render() {
+      const t = T[state.lang] || T.ar;
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.dir;
+      document.documentElement.setAttribute('data-theme', state.theme);
+
+      $('langBtn').textContent = t.toggle;
+      $('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+
+      setText('t-appTitle', t.appTitle); setText('t-appSub', t.appSub);
+      setText('t-heroTitle', t.heroTitle); setText('t-heroDesc', t.heroDesc);
+      ['ht1', 'ht2', 'ht3'].forEach((p, i) => { setText(p + '-t', t.ht[i][0]); setText(p + '-s', t.ht[i][1]); });
+      setText('t-notice', t.notice);
+      ['j-checkin','j-room','j-exercise','j-breath','j-prayer','j-quran','j-stories','j-games','j-numbers','j-contact']
+        .forEach((id, i) => setText(id, t.jump[i]));
+
+      setText('t-checkinTitle', t.checkinTitle); setText('t-scoreLbl', t.scoreLbl);
+      setText('t-streakLbl', t.streakLbl); setText('t-logsLbl', t.logsLbl);
+      setText('t-sleepLbl', t.sleepLbl); setText('t-moodLbl', t.moodLbl);
+      setText('t-coverLbl', t.coverLbl); setText('t-noteLbl', t.noteLbl);
+
+      // Inputs: only write the value when the field is not focused (prevents cursor jump)
+      const coverEl = $('coverInput'), noteEl = $('noteInput');
+      coverEl.placeholder = t.coverPh;
+      noteEl.placeholder = t.notePh;
+      if (document.activeElement !== coverEl) coverEl.value = state.cover || '';
+      if (document.activeElement !== noteEl) noteEl.value = state.note || '';
+
+      setText('saveBtn', t.saveBtn); setText('exportBtn', t.exportBtn); setText('copyHandoffBtn', t.copyHandoffBtn);
+      setText('t-roomTitle', t.roomTitle); setText('t-roomSub', t.roomSub);
+      setText('t-exTitle', t.exTitle); setText('t-exSub', t.exSub); setText('t-walkSub', t.walkSub);
+      setText('walkStartBtn', t.walkStart); setText('walkResetBtn', t.walkReset);
+      setText('t-needsTitle', t.needsTitle);
+      setText('t-breathTitle', t.breathTitle); setText('t-breathSub', t.breathSub);
+      setText('breathStartBtn', t.breathStart); setText('breathStopBtn', t.breathStop);
+      setText('t-prayerTitle', t.prayerTitle); setText('notifyBtn', t.notifyBtn);
+      setText('t-morningTitle', t.morningTitle); setText('t-nightTitle', t.nightTitle);
+
+      $('morningList').innerHTML = t.morningPrayers.map(x => `<li>${x}</li>`).join('');
+      $('nightList').innerHTML = t.nightPrayers.map(x => `<li>${x}</li>`).join('');
+
+      setText('t-tasbihTitle', t.tasbihTitle); setText('tasbihAddBtn', t.tasbihAdd); setText('tasbihResetBtn', t.tasbihReset);
+      setText('t-quranTitle', t.quranTitle);
+      setText('dt-healing', t.dtHealing); setText('dt-patience', t.dtPatience); setText('dt-surahs', t.dtSurahs);
+      $('duaaContent').innerHTML = t.duaa[currentDuaa];
+
+      setText('t-storiesTitle', t.storiesTitle); setText('t-storiesSub', t.storiesSub);
+      setText('t-gamesTitle', t.gamesTitle);
+      setText('gt-memory', t.gtMemory); setText('gt-seq', t.gtSeq); setText('gt-squares', t.gtSquares);
+      setText('lvl-easy', t.lvlEasy); setText('lvl-medium', t.lvlMed); setText('lvl-hard', t.lvlHard);
+      setText('memResetBtn', t.memReset); setText('seqInfo', t.seqInfo); setText('sqInfo', t.sqInfo);
+      setText('sudokuInfo', t.sudokuInfo); setText('checkSudokuBtn', t.checkSudoku); setText('newSudokuBtn', t.newSudoku);
+
+      setText('t-numbersTitle', t.numbersTitle);
+      setText('d-911', t.d911); setText('d-997', t.d997); setText('d-998', t.d998); setText('d-999', t.d999); setText('d-937', t.d937);
+
+      setText('t-statsTitle', t.statsTitle);
+      setText('t-deviceOpensLbl', t.deviceOpensLbl);
+      setText('t-uniqueOpensLbl', t.uniqueOpensLbl);
+      setText('t-totalOpensLbl', t.totalOpensLbl);
+
+      setText('t-contactTitle', t.contactTitle); setText('t-contactLine', t.contactLine);
+      setText('t-footer', t.footer);
+
+      setText('todayDateLbl', new Date().toLocaleDateString(state.lang === 'ar' ? 'ar-SA' : 'en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
+
+      syncPills();
+      updateKpis();
+
+      const s = score();
+      $('nudgeBox').textContent = state.lang === 'ar'
+        ? (s >= 75 ? 'مؤشر جيد — حافظ على النوم والتهوية والترطيب.' : 'مؤشر منخفض — جرّب قسطاً من النوم وتهوية الغرفة.')
+        : (s >= 75 ? 'Good score — keep sleep, airflow and hydration steady.' : 'Low score — try some rest and air the room.');
+
+      renderChart();
+      renderPrayers();
+      renderRoom();
+      renderExercises();
+      renderStories();
+    }
+
+    function renderChart() {
+      const box = $('weekChart');
+      box.innerHTML = '';
+      const last = state.logs.slice(-7);
+      const pad = Array(Math.max(0, 7 - last.length)).fill(null).concat(last);
+      pad.forEach(item => {
+        const col = document.createElement('div'); col.className = 'bar-col';
+        const bar = document.createElement('div'); bar.className = 'bar';
+        bar.style.height = item ? `${Math.max(12, item.score)}%` : '8%';
+        bar.style.opacity = item ? '1' : '0.25';
+        const lbl = document.createElement('div'); lbl.className = 'bar-lbl';
+        lbl.textContent = item ? new Date(item.date).getDate() : '·';
+        col.append(bar, lbl);
+        box.appendChild(col);
+      });
+    }
+
+    function renderPrayers() {
+      const t = T[state.lang] || T.ar;
+      const grid = $('prayerGrid');
+      grid.innerHTML = '';
+
+      const now = new Date();
+      const cur = now.getHours() * 60 + now.getMinutes();
+
+      let nextKey = null, nextDiff = Infinity;
+      Object.entries(DEFAULT_PRAYERS).forEach(([k, v]) => {
+        const [h, m] = v.split(':').map(Number);
+        const mins = h * 60 + m;
+        if (mins >= cur && mins - cur < nextDiff) { nextDiff = mins - cur; nextKey = k; }
+      });
+
+      // After Isha: the next prayer is tomorrow's Fajr
+      if (!nextKey) {
+        const [fh, fm] = DEFAULT_PRAYERS.fajr.split(':').map(Number);
+        nextKey = 'fajr';
+        nextDiff = 1440 - cur + (fh * 60 + fm);
+      }
+
+      Object.entries(DEFAULT_PRAYERS).forEach(([k, v]) => {
+        const box = document.createElement('div');
+        box.className = 'prayer-box' + (k === nextKey ? ' next' : '');
+        box.innerHTML = `<strong>${t.prayerNames[k]}</strong><span class="prayer-time">${v}</span>`;
+        grid.appendChild(box);
+      });
+
+      $('prayerStatus').textContent = state.lang === 'ar'
+        ? `القادمة: ${t.prayerNames[nextKey]} بعد ${nextDiff} دقيقة`
+        : `Next: ${t.prayerNames[nextKey]} in ${nextDiff} min`;
+    }
+
+    function renderRoom() {
+      const t = T[state.lang] || T.ar;
+      $('roomGrid').innerHTML = t.roomItems
+        .map(([ic, ti, bd]) => `<div class="room-card"><div style="font-size:1.3rem;">${ic}</div><strong>${ti}</strong><div class="muted">${bd}</div></div>`)
+        .join('');
+      $('needsList').innerHTML = t.needs
+        .map(item => `<div class="check-item"><span>•</span><span>${item}</span></div>`)
+        .join('');
+    }
+
+    function renderExercises() {
+      const t = T[state.lang] || T.ar;
+      const wrap = $('exGrid');
+      wrap.innerHTML = '';
+      t.exercises.forEach(([ti, bd, tip], i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ex-card';
+        btn.innerHTML = `<div class="ex-art-wrap">${EX_CARTOONS[i]}</div><strong>${ti}</strong><div class="muted" style="margin-top:4px;">${bd}</div>`;
+        btn.onclick = () => openModal({ tag: t.exTitle, title: ti, artSvg: EX_CARTOONS[i], summary: `${bd} — ${tip}`, timerSec: 30 });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderStories() {
+      const t = T[state.lang] || T.ar;
+      const wrap = $('storiesGrid');
+      wrap.innerHTML = '';
+      t.stories.forEach(st => {
+        const card = document.createElement('div');
+        card.className = 'story-card';
+        card.innerHTML = `<span class="story-tag">${st.tag}</span><div><strong>${st.title}</strong></div><p class="story-summary">${st.summary}</p><span class="story-more">${t.readSummaryBtn}</span>`;
+        card.onclick = () => openModal({
+          tag: st.tag, title: st.title, summary: st.summary,
+          fullStory: st.full, mainIdea: t.mainIdeaPrefix + st.idea, readMoreLabel: t.readMoreBtn
+        });
+        wrap.appendChild(card);
+      });
+    }
+
+    /* ============================================================
+       GAMES (only re-initialised on demand — never on typing)
+       ============================================================ */
+    const SYMS = ['🌴', '☕', '🌙', '🪔', '🐫', '⛺', '🫖', '⭐'];
+
+    function initMem() {
+      const count = currentLvl === 'easy' ? 4 : currentLvl === 'medium' ? 6 : 8;
+      const deck = [...SYMS.slice(0, count), ...SYMS.slice(0, count)].sort(() => Math.random() - 0.5);
+      const open = [];
+      const done = new Set();
+      let moves = 0;
+
+      const g = $('memGrid');
+      g.innerHTML = '';
+      $('gameMeta').textContent = '0';
+
+      deck.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile';
+        b.textContent = '✦';
+        b.onclick = () => {
+          if (done.has(i) || open.includes(i) || open.length === 2) return;
+          b.textContent = s;
+          b.classList.add('revealed');
+          open.push(i);
+
+          if (open.length === 2) {
+            moves++;
+            $('gameMeta').textContent = moves;
+            const [a, c] = open;
+            if (deck[a] === deck[c]) {
+              done.add(a); done.add(c); open.length = 0;
+              g.children[a].classList.add('matched');
+              g.children[c].classList.add('matched');
+            } else {
+              setTimeout(() => {
+                g.children[a].textContent = '✦'; g.children[a].classList.remove('revealed');
+                g.children[c].textContent = '✦'; g.children[c].classList.remove('revealed');
+                open.length = 0;
+              }, 450);
+            }
+          }
+        };
+        g.appendChild(b);
+      });
+    }
+
+    function initSeq() {
+      const max = currentLvl === 'easy' ? 6 : currentLvl === 'medium' ? 12 : 16;
+      const nums = Array.from({ length: max }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+      let next = 1;
+
+      const g = $('seqGrid');
+      g.innerHTML = '';
+
+      nums.forEach(n => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile';
+        b.textContent = n;
+        b.onclick = () => {
+          if (n !== next) return;
+          b.classList.add('matched');
+          next++;
+          if (next > max) setTimeout(initSeq, 600);
+        };
+        g.appendChild(b);
+      });
+    }
+
+    function initSquares() {
+      const shades = ['#1e5641', '#b8893c', '#b05a3b', '#2e6073'];
+      const pairColor = shades[Math.floor(Math.random() * shades.length)];
+      const others = shades.filter(c => c !== pairColor).sort(() => Math.random() - 0.5);
+      const shuffled = [pairColor, pairColor, others[0], others[1]].sort(() => Math.random() - 0.5);
+
+      let picked = [];
+      const g = $('sqGrid');
+      g.innerHTML = '';
+      $('sqStatus').textContent = '';
+
+      shuffled.forEach((col, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sq-btn';
+        b.style.background = col;
+        b.onclick = () => {
+          b.style.borderColor = '#fff';
+          picked.push({ i, col, b });
+          if (picked.length === 2) {
+            const ok = picked[0].col === picked[1].col && picked[0].i !== picked[1].i;
+            $('sqStatus').textContent = ok ? '✓' : '↻';
+            setTimeout(() => {
+              picked.forEach(p => { p.b.style.borderColor = 'transparent'; });
+              picked = [];
+              if (ok) initSquares();
+            }, 400);
+          }
+        };
+        g.appendChild(b);
+      });
+    }
+
+    const BASE_SUDOKU = [5,3,0,0,7,0,0,0,0,6,0,0,1,9,5,0,0,0,0,9,8,0,0,0,0,6,0,8,0,0,0,6,0,0,0,3,4,0,0,8,0,3,0,0,1,7,0,0,0,2,0,0,0,6,0,6,0,0,0,0,2,8,0,0,0,0,4,1,9,0,0,5,0,0,0,0,8,0,0,7,9];
+
+    function initSudoku() {
+      const keepChance = currentLvl === 'easy' ? 0.65 : currentLvl === 'medium' ? 0.45 : 0.32;
+      const g = $('sudokuGrid');
+      g.innerHTML = '';
+
+      BASE_SUDOKU.forEach(v => {
+        const inp = document.createElement('input');
+        inp.className = 'sudoku-cell';
+        inp.maxLength = 1;
+        inp.inputMode = 'numeric';
+        inp.setAttribute('aria-label', 'sudoku cell');
+        if (v !== 0 && Math.random() < keepChance) {
+          inp.value = v;
+          inp.readOnly = true;
+          inp.classList.add('fixed');
+        }
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/[^1-9]/g, '').slice(0, 1);
+        });
+        g.appendChild(inp);
+      });
+
+      $('sudokuStatus').textContent = '';
+    }
+
+    function checkSudoku() {
+      const vals = [...document.querySelectorAll('.sudoku-cell')].map(i => Number(i.value) || 0);
+      const validSet = arr => {
+        const n = arr.filter(Boolean);
+        return n.length === 9 && new Set(n).size === 9;
+      };
+
+      let ok = true;
+      for (let r = 0; r < 9; r++) if (!validSet(vals.slice(r * 9, r * 9 + 9))) ok = false;
+      for (let c = 0; c < 9; c++) {
+        const col = [];
+        for (let r = 0; r < 9; r++) col.push(vals[r * 9 + c]);
+        if (!validSet(col)) ok = false;
+      }
+      for (let br = 0; br < 3; br++) {
+        for (let bc = 0; bc < 3; bc++) {
+          const box = [];
+          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) box.push(vals[(br * 3 + r) * 9 + (bc * 3 + c)]);
+          if (!validSet(box)) ok = false;
+        }
+      }
+
+      $('sudokuStatus').textContent = ok ? '✓' : '1–9';
+    }
+
+    function renderGames() {
+      initMem(); initSeq(); initSquares(); initSudoku();
+    }
+
+    /* ============================================================
+       LIVE COUNTER  (Cloudflare Worker + Durable Object)
+       ============================================================ */
+    function showStats(opens, joins) {
+      if (typeof joins === 'number' && Number.isFinite(joins)) setText('uniqueOpensVal', joins.toLocaleString());
+      if (typeof opens === 'number' && Number.isFinite(opens)) setText('totalOpensVal', opens.toLocaleString());
+    }
+
+    async function counterCall(path) {
+      const res = await fetch(COUNTER_BASE + path, { cache: 'no-store' });
+      if (!res.ok) throw new Error('counter status ' + res.status);
+      return res.json();
+    }
+
+    async function loadStats() {
+      // 1. Show the last known numbers immediately (never falls back to device opens)
+      try {
+        const cached = JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || 'null');
+        if (cached) showStats(cached.opens, cached.joins);
+      } catch (_) {}
+
+      // 2. Talk to the live counter
+      const firstVisit = !localStorage.getItem(JOINED_KEY);
+      try {
+        await counterCall('/hit');                       // total opens +1
+        if (firstVisit) {
+          await counterCall('/join');                    // unique visitor +1 (once per browser)
+          try { localStorage.setItem(JOINED_KEY, '1'); } catch (_) {}
+        }
+        const stats = await counterCall('/stats');       // authoritative numbers
+        showStats(stats.opens, stats.joins);
+        try {
+          localStorage.setItem(STATS_CACHE_KEY, JSON.stringify({ opens: stats.opens, joins: stats.joins }));
+        } catch (_) {}
+      } catch (_) {
+        // Offline or blocked: keep the cached numbers on screen.
+      }
+    }
+
+    /* ============================================================
+       EVENT WIRING
+       ============================================================ */
+    document.querySelectorAll('[data-ksa]').forEach(b => {
+      b.onclick = () => {
+        const t = T[state.lang] || T.ar;
+        const info = t.ksaInfo[b.dataset.ksa];
+        openModal({ tag: t.appTitle, title: info[0], summary: info[1] });
+      };
+    });
+
+    $('mCloseBtn').onclick = closeModal;
+    $('infoModal').onclick = e => { if (e.target.id === 'infoModal') closeModal(); };
+
+    $('langBtn').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
+    $('themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); render(); };
+
+    // Sleep / mood: update state + KPIs only (no full re-render)
+    document.querySelectorAll('#sleepPills .pill').forEach(b => {
+      b.onclick = () => { state.sleepScore = Number(b.dataset.sleep); save(); syncPills(); updateKpis(); renderChart(); };
+    });
+    document.querySelectorAll('#moodPills .pill').forEach(b => {
+      b.onclick = () => { state.mood = Number(b.dataset.mood); save(); syncPills(); updateKpis(); };
+    });
+
+    // Text inputs: no re-render, so the cursor never jumps and games never reset
+    $('coverInput').addEventListener('input', e => { state.cover = e.target.value; save(); updateHandoff(); });
+    $('noteInput').addEventListener('input', e => { state.note = e.target.value; save(); updateHandoff(); });
+
+    $('saveBtn').onclick = () => {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastDate !== today) {
+        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = state.lastDate === y ? (Number(state.streak) || 0) + 1 : 1;
+        state.lastDate = today;
+      }
+      state.logs.push({ date: new Date().toISOString(), score: score(), mood: state.mood });
+      if (state.logs.length > 60) state.logs = state.logs.slice(-60);
+      save();
+      updateKpis();
+      renderChart();
+    };
+
+    $('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'asdiqa-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    };
+
+    $('copyHandoffBtn').onclick = async () => {
+      const text = $('handoffBox').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+    };
+
+    $('notifyBtn').onclick = async () => {
+      if ('Notification' in window) {
+        try { await Notification.requestPermission(); } catch (_) {}
+      }
+    };
+
+    // Tasbih
+    document.querySelectorAll('#tasbihTargets .pill').forEach(b => {
+      b.onclick = () => { state.tasbihTarget = Number(b.dataset.target); save(); syncPills(); updateKpis(); };
+    });
+    $('tasbihAddBtn').onclick = () => { state.tasbih = (Number(state.tasbih) || 0) + 1; save(); updateKpis(); };
+    $('tasbihResetBtn').onclick = () => { state.tasbih = 0; save(); updateKpis(); };
+
+    // Duaa tabs
+    document.querySelectorAll('#duaaTabs .pill').forEach(b => {
+      b.onclick = () => {
+        currentDuaa = b.dataset.dtab;
+        $('duaaContent').innerHTML = (T[state.lang] || T.ar).duaa[currentDuaa];
+        syncPills();
+      };
+    });
+
+    // Walk timer
+    let walkTotal = 180, walkLeft = 180, walkInt = null;
+    const drawWalk = () => {
+      $('walkTimer').textContent = `${String(Math.floor(walkLeft / 60)).padStart(2, '0')}:${String(walkLeft % 60).padStart(2, '0')}`;
+      $('walkProgress').style.width = `${((walkTotal - walkLeft) / walkTotal) * 100}%`;
+    };
+    document.querySelectorAll('#walkPills .pill').forEach(b => {
+      b.onclick = () => {
+        clearInterval(walkInt); walkInt = null;
+        document.querySelectorAll('#walkPills .pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        walkTotal = walkLeft = Number(b.dataset.min) * 60;
+        drawWalk();
+      };
+    });
+    $('walkStartBtn').onclick = () => {
+      if (walkInt) return;
+      walkInt = setInterval(() => {
+        if (walkLeft > 0) { walkLeft--; drawWalk(); }
+        else { clearInterval(walkInt); walkInt = null; }
+      }, 1000);
+    };
+    $('walkResetBtn').onclick = () => { clearInterval(walkInt); walkInt = null; walkLeft = walkTotal; drawWalk(); };
+
+    // Breathing timer
+    let breathInt = null, breathStep = 0, breathSec = 4;
+    const stopBreath = () => {
+      clearInterval(breathInt); breathInt = null;
+      $('breathCircle').style.transform = 'scale(1)';
+      $('breathPhase').textContent = '';
+    };
+    $('breathStartBtn').onclick = () => {
+      stopBreath();
+      breathStep = 0; breathSec = 4;
+      const tick = () => {
+        const phases = (T[state.lang] || T.ar).breathPhases;
+        $('breathCircle').textContent = `${breathSec}s`;
+        $('breathCircle').style.transform = (breathStep % 4 === 0 || breathStep % 4 === 1) ? 'scale(1.18)' : 'scale(0.92)';
+        $('breathPhase').textContent = phases[breathStep % 4];
+        breathSec--;
+        if (breathSec < 0) { breathStep++; breathSec = 4; }
+      };
+      tick();
+      breathInt = setInterval(tick, 1000);
+    };
+    $('breathStopBtn').onclick = stopBreath;
+
+    // Games
+    document.querySelectorAll('#gameSwitch .pill').forEach(b => {
+      b.onclick = () => {
+        currentGame = b.dataset.game;
+        ['memory', 'sequence', 'squares', 'sudoku'].forEach(k => {
+          const el = $('game' + k[0].toUpperCase() + k.slice(1));
+          if (el) el.classList.toggle('hidden', currentGame !== k);
+        });
+        syncPills();
+      };
+    });
+    document.querySelectorAll('#levelSwitch .pill').forEach(b => {
+      b.onclick = () => { currentLvl = b.dataset.lvl; syncPills(); renderGames(); };
+    });
+    $('memResetBtn').onclick = initMem;
+    $('checkSudokuBtn').onclick = checkSudoku;
+    $('newSudokuBtn').onclick = initSudoku;
+
+    /* ============================================================
+       BOOT
+       ============================================================ */
+    save();
+    render();
+    renderGames();
+    drawWalk();
+    loadStats();
+    setInterval(renderPrayers, 60000);
+  </script>
+</body>
+</html>
